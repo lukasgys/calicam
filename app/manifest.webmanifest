@@ -1,0 +1,11 @@
+{
+  "id": "./", "start_url": "./", "scope": "./",
+  "name": "CaliCam", "short_name": "CaliCam", "lang": "nl",
+  "description": "CaliCam filmt en klokt je calisthenics.",
+  "display": "standalone", "orientation": "any",
+  "background_color": "#1D2224", "theme_color": "#1D2224",
+  "icons": [
+    { "src": "beeld/icoon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "beeld/icoon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

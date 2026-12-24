@@ -1,0 +1,38 @@
+// Je eigen profiel, je records en je gegevens aanpassen.
+import { h, K, T, Kop, Knop, Kortknop, Kopknop, Openrij, Icoon, Lijn, Terugkop, Scherm, Rol, Veld, Beeld, effect, lokaal, onthoud } from './stijl.js';
+import { tt } from './taal.js';
+import { samen, nettenaam } from './samen.js';
+import { archief } from './archief.js';
+import { gewonnen } from './stand.js';
+import { Gezicht, Melding, Groot, Poort, naamkeur, Naamuitslag, balk, RAND } from './samenstuk.js';
+import { Oefeningkeuze } from './lijstscherm.js';
+
+/** Een record. Met een video erbij kun je ze openen. */
+const Besterij = (o, score, open, plaats) => [h(open ? 'button' : 'div', { onClick: open, class: 'r', style: 'width:100%;min-height:52px;gap:12px;display:flex' }, T(o.naam, {}, 'flex:1'), T(o.kort(score), { m: 24, d: 800, b: 72, vast: true }), plaats ? h('div', { style: `width:36px;height:36px;border-radius:50%;${open ? `background:${K.spoor};` : ''}display:flex;align-items:center;justify-content:center;flex:none` }, open ? Icoon('speel', 20) : null) : null), Lijn()];
+
+/** Alles van jezelf: profiel, duels, records en video's. Werkt ook zonder account. */
+export function Ik({ instellen, bewerk, beheer, account, videos, open, naar }) {
+  const ik = samen.stand === 'IN' ? samen.ik : null; effect(() => { samen.kijk(); }); effect(() => { if (ik) samen.haalGemeld(); }, [ik?.id]);
+  const e = ik && (samen.extra[ik.id] ?? { bio: '', favoriet: null }), [won, verloor] = ik ? gewonnen(samen.duels, ik.id, null, Date.now()) : [0, 0], n = samen.teBekijken();
+  const rijen = archief.gedaan().slice(0, 5).map((o) => { const score = archief.langste(o), b = archief.beste(o); return [o, score, b && archief.score(b) >= score - .05 ? b : null]; }), goed = archief.pogingen.filter((p) => p.bewaard).slice(0, 6);
+  return Scherm(h('div', { class: 'r', style: 'min-height:76px;padding:0 8px 0 20px;flex:none' }, Kop(ik?.naam ?? tt('Ik', 'Me'), 'flex:1;min-width:0', { m: (ik?.naam.length ?? 0) > 14 ? 24 : 36 }), Kopknop(tt('Instellingen', 'Settings'), null, null, instellen, Icoon('instellen', 27))), Rol(RAND,
+    ik ? [h('div', { class: 'r', style: 'padding-top:6px;gap:18px' }, Gezicht(ik, 96), h('div', { class: 'g' }, e.bio ? T(e.bio) : null, e.favoriet ? T(tt(`Favoriet: ${e.favoriet.klein}`, `Favourite: ${e.favoriet.klein}`), { m: 15, k: K.stof }, 'padding-top:4px') : null, !e.bio && !e.favoriet ? T(tt('Nog geen bio.', 'No bio yet.'), { k: K.stof }) : null, Kortknop(tt('Bewerken', 'Edit'), bewerk, 'margin-top:10px'))),
+      won + verloor ? h('div', { style: 'display:flex;gap:36px;padding-top:12px' }, Groot(won, won === 1 ? tt('duel gewonnen', 'duel won') : tt('duels gewonnen', 'duels won'), K.geel, 46), Groot(verloor, tt('verloren', 'lost'), K.krijt, 46)) : null, Melding(), samen.gemeld ? Openrij(tt(`Meldingen (${n})`, `Reports (${n})`), n ? tt('Nog te bekijken', 'To review') : null, beheer) : null]
+    : [T(tt("Met een account kun je video's delen met vrienden en tegen elkaar strijden. Trainen kan ook zonder.", 'With an account you can share videos with friends and compete. You can train without one too.'), { k: K.stof }), Knop(samen.stand === 'UIT' ? tt('Account maken of inloggen', 'Sign up or log in') : tt('Verder met je account', 'Continue with your account'), account, 'margin-top:14px')],
+    Kop(tt('Records', 'PRs'), 'padding:22px 0 4px', { m: 24 }), !rijen.length ? T(tt('Na je eerste training staat hier je beste per oefening.', 'After your first workout, your best for each exercise shows up here.'), { k: K.stof }) : rijen.map(([o, score, v]) => Besterij(o, score, v ? () => open(v) : null, rijen.some((r) => r[2]))),
+    h('div', { class: 'r', style: 'padding-top:18px;justify-content:space-between' }, Kop(tt("Mijn video's", 'My videos'), '', { m: 24 }), Kortknop(tt('Bekijk alles', 'See all'), videos)), !goed.length ? T(tt('Je bewaarde pogingen komen hier.', 'Your saved attempts show up here.'), { k: K.stof }, 'padding-bottom:24px') : null,
+    h('div', { style: 'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;padding:6px 0 12px' }, goed.map((p) => { const s = archief.score(p); return h('button', { key: p.id, onClick: () => open(p), 'aria-label': tt(`${p.oefening.naam} van ${p.oefening.voluit(s)}`, `${p.oefening.naam}, ${p.oefening.voluit(s)}`) }, h(Beeld, { poging: p, css: 'aspect-ratio:9/16;border-radius:4px' }), T(p.oefening.cijfer(s), { m: 30, d: 700, b: 72, r: 1, vast: true }, 'padding-top:6px'), T(p.oefening.naam, { m: 14, k: K.stof, een: true })); }))), balk('IK', naar));
+}
+
+export function ProfielBewerken({ terug }) {
+  const ik = samen.ik, titel = tt('Profiel bewerken', 'Edit profile'), nu = samen.extra[ik?.id] ?? { bio: '', favoriet: null, foto: null }, s = lokaal({ naam: ik?.naam ?? '', bio: nu.bio, fav: nu.favoriet, weg: false }), keur = naamkeur(s.naam), k = samen.fotoKeuze;
+  const r = onthoud(() => ({ url: null, van: null })); if (r.van !== k) { if (r.url) URL.revokeObjectURL(r.url); r.url = k ? URL.createObjectURL(k) : null; r.van = k; } effect(() => () => { samen.fotoKeuze = null; if (r.url) URL.revokeObjectURL(r.url); });
+  if (!ik) return Scherm(Terugkop(titel, terug)); if (!samen.compleet) return Scherm(Terugkop(titel, terug), Poort());
+  const kies = () => document.getElementById('foto').click(), zet = (n) => { s.naam = nettenaam(n); samen.zegt(null); }, kopje = (t) => T(t, { d: 600 }, 'padding:20px 0 8px');
+  return Scherm(Terugkop(titel, terug), Rol('', h('div', { style: RAND }, h('input', { id: 'foto', type: 'file', accept: 'image/*', style: 'display:none', onChange: (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) { s.weg = false; samen.kiesFoto(f); } } }),
+      h('div', { class: 'r', style: 'padding:6px 0;gap:18px' }, h('button', { onClick: kies, 'aria-label': tt('Foto kiezen', 'Choose photo'), style: 'border-radius:50%;overflow:hidden;flex:none' }, r.url ? h('img', { src: r.url, alt: '', style: 'width:104px;height:104px;object-fit:cover' }) : Gezicht(ik, 104, !s.weg)), h('div', { class: 'k', style: 'gap:8px;align-items:flex-start' }, Kortknop(!nu.foto && !k ? tt('Foto toevoegen', 'Add photo') : tt('Andere foto', 'Change photo'), kies), k || (nu.foto && !s.weg) ? Kortknop(tt('Foto weghalen', 'Remove photo'), () => { samen.fotoKeuze = null; s.weg = !!nu.foto; }) : null)),
+      T(tt('Naam', 'Name'), { d: 600 }, 'padding:14px 0 8px'), Veld(s.naam, tt('Je naam', 'Your name'), zet), keur.stand ? h('div', { class: 'k', style: 'padding:8px 0 4px;gap:10px' }, Naamuitslag(keur, zet)) : null, T(tt('Wijzigen kan een keer per 14 dagen. Je oude naam blijft 90 dagen van jou.', 'You can change it once every 14 days. Your old name stays yours for 90 days.'), { m: 15, k: K.stof }, 'padding-top:6px'),
+      kopje(tt('Over jou', 'About you')), Veld(s.bio, tt('Schrijf iets over jezelf', 'Write something about yourself'), (t) => { s.bio = t.replaceAll('\n', ' ').slice(0, 120); }, { regels: 4, maxlength: '120' }), T(tt(`${s.bio.length} van 120. Zet hier geen adres of telefoonnummer.`, `${s.bio.length} of 120. Don't put an address or phone number here.`), { m: 15, k: K.stof }, 'padding-top:6px'), kopje(tt('Favoriete oefening', 'Favourite exercise'))),
+    h(Oefeningkeuze, { gekozen: s.fav, alles: true, kies: (o) => { s.fav = o === s.fav ? null : o; } })),
+  h('div', { style: 'padding:10px 20px 20px;flex:none' }, T(tt('Je foto, bio en favoriet zijn alleen voor je vrienden.', 'Only your friends see your photo, bio and favourite.'), { m: 15, k: K.stof }, 'padding-bottom:8px'), Melding(), Knop(samen.bezig ? tt('Even wachten', 'One moment') : tt('Bewaren', 'Save'), () => samen.bewaarProfiel(s.naam, s.bio.trim(), s.fav, s.weg, terug), '', { aan: !samen.bezig && s.naam.length >= 3 && keur.kan })));
+}

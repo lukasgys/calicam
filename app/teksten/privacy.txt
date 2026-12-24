@@ -1,0 +1,69 @@
+# Privacy
+
+Dit gaat over de testversie van CaliCam. Laatst aangepast op 24 december 2026.
+
+## Kort
+- Trainen kan zonder account. Je video's en tijden blijven dan op je telefoon.
+- Alleen wat je zelf in Samen plaatst, zien de vrienden die jij kiest. Je tijden bewaren we alleen op onze server als je dat zelf aanzet.
+- Er zit geen reclame in de app. We volgen je niet en we verkopen niets.
+- Je kunt je account in de app zelf verwijderen. Alles verdwijnt dan van de server.
+
+## Wie is verantwoordelijk
+CaliCam is gemaakt door Lukas Gys, in België. Vragen over je gegevens stuur je naar calicam12379@gmail.com.
+
+## Zonder account
+De app gebruikt je camera om je houding te herkennen en je tijd te meten. Dat gebeurt op je telefoon zelf. Er gaat geen beeld naar ons, en er wordt geen geluid opgenomen.
+Je video's staan in de app zelf, in de opslag van je browser. Tik je bij een video op Zet in Foto's, dan staat er ook een kopie in je galerij. Je tijden, doelen en instellingen staan in de app. Je wist alles in een keer met Begin vanaf nul bij Instellingen, Account, of door de app van je beginscherm te halen. Gebruik je de app in je browser, dan wis je daar de gegevens van deze website.
+De app houdt ook een logboek bij met tijden en houdingen, zonder beelden. Dat blijft op je telefoon, tenzij je het zelf deelt.
+
+## Met een account
+Voor Samen bewaren we:
+- je e-mailadres, om je te laten inloggen
+- je naam in CaliCam, en namen die je eerder had
+- wat je zelf in je profiel zet: een foto, een korte tekst en je favoriete oefening. Uit de foto halen we de plaats waar ze genomen is.
+- je vrienden, vriendschapsverzoeken en wie je blokkeerde. Wie je een verzoek stuurde en of dat geweigerd werd, onthouden we ongeveer 30 dagen, om spam tegen te houden.
+- de video's die je plaatst, met de oefening, je tijd of aantal keren en je tekst
+- je tijden, records en doelen, maar alleen als je bij Instellingen, Account aanzet dat we ze bewaren. Zo kun je ze terugzetten op een nieuwe telefoon. Je vrienden zien deze kopie niet. Zet je het uit, dan wissen we ze meteen.
+- je high fives, reacties en duels met vrienden
+- wat je meldt aan ons
+- wanneer je akkoord ging met de voorwaarden
+- technische gegevens van je bezoek, zoals je IP-adres en soort toestel, om de server te beveiligen
+Log je in met Google, dan geeft Google ook je naam en een link naar je profielfoto door. Die staan bij je account op de server, maar de app gebruikt of toont ze niet.
+
+## Als je een fout meldt
+Meld je in de app dat er iets niet werkt, dan krijgen we de oefening, wat er misging, je tekst, je type telefoon en de versie van de app. Staat de schakelaar aan, dan gaan ook je laatste metingen mee: tijden en houdingen in cijfers, zonder beelden. Je naam staat er niet bij.
+We gebruiken dat alleen om de app te verbeteren. Daarbij laten we meldingen ook nakijken door een AI-dienst van een ander bedrijf. Zet er dus geen persoonlijke gegevens in. Na 90 dagen wissen we de melding.
+
+## Waarom
+Je account, je video's en je vrienden hebben we nodig om Samen te laten werken zoals je vraagt. Meldingen, blokkades en technische gegevens gebruiken we om de app veilig te houden.
+In de taal van de wet: het eerste doen we om onze afspraak met jou uit te voeren, het tweede omdat we er een gerechtvaardigd belang bij hebben.
+Wat Google over je doorgeeft, gebruiken we alleen om je te laten inloggen. We delen het met niemand en gebruiken het niet voor reclame.
+
+## Wie ziet wat
+- Een video zien je vrienden, of alleen de vriend die je kiest.
+- Je profielfoto, korte tekst en favoriete oefening zien alleen je vrienden.
+- Iedereen met een account kan je naam in CaliCam opzoeken, behalve wie jij blokkeerde. Bij Instellingen, Account kies je of je naam verschijnt als iemand de eerste letters typt. Zet je dat uit, dan vindt alleen wie je volledige naam of code heeft je.
+- De maker van de app kan een video, reactie of profiel bekijken als iemand die meldt, of om een fout op te lossen.
+- Deel je een video via WhatsApp, Instagram of een andere app, dan gelden de regels van die app.
+
+## Wie helpt ons
+- Supabase bewaart de accounts en video's. De server staat in Ierland. Medewerkers buiten Europa kunnen toegang krijgen, bijvoorbeeld om te helpen bij een storing. Daarvoor gelden de modelcontracten van de Europese Commissie.
+- Google verzorgt het inloggen met Google en verstuurt de mail met je code.
+- GitHub levert onze website en deze webapp. GitHub kan daarbij je IP-adres bewaren. Wij gebruiken geen cookies.
+
+## Hoe lang
+Een video verdwijnt na 14 dagen van de server, of eerder als je ze zelf verwijdert. Een video waarvoor nog een melding of duel loopt, blijft staan tot dat klaar is. Je score, je tekst en de reacties blijven bewaard. Je gegevens blijven staan zolang je een account hebt. Verwijder je je account, dan verdwijnen je naam, profiel, vrienden, reacties, geplaatste video's en bewaarde tijden meteen. In technische logboeken kunnen nog korte tijd sporen staan.
+
+## Je account verwijderen
+Open Ik, tik rechtsboven op Instellingen en kies bij Account onderaan Account verwijderen. Lukt dat niet, stuur dan een mail vanaf het adres van je account.
+
+## Je rechten
+In de app staat bij Instellingen, Account de knop Mijn gegevens downloaden. Daarmee krijg je alles wat we over jou bewaren in een bestand.
+Je mag je gegevens ook laten verbeteren, laten wissen of meenemen. Je mag ook bezwaar maken tegen hoe we ze gebruiken, of ze per mail opvragen. Stuur daarvoor een mail. We antwoorden binnen een maand.
+Ben je niet tevreden, dan kun je een klacht indienen bij de Gegevensbeschermingsautoriteit, via gegevensbeschermingsautoriteit.be.
+
+## Leeftijd
+Voor een account moet je minstens 13 jaar zijn. Weet je dat een jonger kind een account heeft, laat het ons dan weten. We verwijderen het.
+
+## Als er iets verandert
+Verandert er iets belangrijks, dan zie je dat in de app voor je verdergaat.
