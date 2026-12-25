@@ -120,9 +120,10 @@ luister(); nav.ga(nav.pad); toon(document.getElementById('app'), App);
 samen.naGoogle().then((ja) => { if (ja) { if (keuze.begonnen) naarSamen(); else nav.ga(['Kiezen', 'Welkom', 'Inloggen']); } });
 archief.ruimOp(); navigator.storage?.persist?.().catch(() => {});
 if (keuze.geladen) setTimeout(() => trainer.laad(), 1200); // de herkenning staat al op je telefoon, dan kan ze alvast klaarstaan
-addEventListener('pointerdown', () => Stem.wek(), { passive: true });
+// op een iPhone telt een tik pas als je vinger weer omhoog gaat, dus niet bij pointerdown
+for (const e of ['touchend', 'click', 'keydown']) addEventListener(e, () => Stem.wek(), { passive: true, capture: true });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { nav.stop(); trainer.sluit(); logboek.bewaar(); return; } // wie de app verlaat tijdens een training, vindt daarna het overzicht terug
+  if (document.hidden) { Stem.weg(); nav.stop(); trainer.sluit(); logboek.bewaar(); return; } // wie de app verlaat tijdens een training, vindt daarna het overzicht terug
   archief.ruimOp(); if (nav.hier.s === 'Trainen' && magFilmen()) trainer.open(); if (samen.stand === 'IN') samen.kijk(); nieuwer();
 });
 // het toetsenbord van een iPhone schuift over de app: dan maken we ze even kleiner

@@ -45,7 +45,8 @@ export const trainer = {
 
   async start() {
     if (trainer.loopt || !trainer.modelKlaar || !trainer.cameraKlaar) return;
-    Stem.wek(); const o = trainer.oefening, beste = archief.langste(o), p = trainer.proef;
+    // de camera kan het geluid op een iPhone hebben stilgelegd: Start zet het vers klaar, zodat je nergens anders op moet tikken
+    Stem.weg(); Stem.wek(); const o = trainer.oefening, beste = archief.langste(o), p = trainer.proef;
     zet({ begonnen: Date.now(), fase: 'ZOEKT', tijd: 0, geproefd: null, heel: true }); const ik = trainer.begonnen;
     try { slot = await navigator.wakeLock?.request('screen'); } catch { /* het scherm kan dan uitvallen */ }
     if (trainer.begonnen !== ik || !trainer.loopt) return;
