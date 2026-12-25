@@ -13,7 +13,7 @@ CaliCam is gemaakt door Lukas Gys, in België. Vragen over je gegevens stuur je 
 
 ## Zonder account
 De app gebruikt je camera om je houding te herkennen en je tijd te meten. Dat gebeurt op je telefoon zelf. Er gaat geen beeld naar ons, en er wordt geen geluid opgenomen.
-Je video's staan in de galerij van je telefoon, of enkel in de app als je dat bij Instellingen kiest. Je tijden, doelen en instellingen staan in de app. Je wist alles in een keer met Begin vanaf nul bij Instellingen, Account, of door de app te verwijderen.
+Je video's staan in de app zelf, in de opslag van je browser. Tik je bij een video op Zet in Foto's, dan staat er ook een kopie in je galerij. Je tijden, doelen en instellingen staan in de app. Je wist alles in een keer met Begin vanaf nul bij Instellingen, Account, of door de app van je beginscherm te halen. Gebruik je de app in je browser, dan wis je daar de gegevens van deze website.
 De app houdt ook een logboek bij met tijden en houdingen, zonder beelden. Dat blijft op je telefoon, tenzij je het zelf deelt.
 
 ## Met een account
@@ -28,7 +28,6 @@ Voor Samen bewaren we:
 - wat je meldt aan ons
 - wanneer je akkoord ging met de voorwaarden
 - technische gegevens van je bezoek, zoals je IP-adres en soort toestel, om de server te beveiligen
-Staan je meldingen aan, dan vraagt de app af en toe op de achtergrond aan onze server of een vriend je uitdaagde of iemand je vriend wil worden. Daar komt geen ander bedrijf bij kijken. Je zet het uit bij Instellingen.
 Log je in met Google, dan geeft Google ook je naam en een link naar je profielfoto door. Die staan bij je account op de server, maar de app gebruikt of toont ze niet.
 
 ## Als je een fout meldt
@@ -49,8 +48,8 @@ Wat Google over je doorgeeft, gebruiken we alleen om je te laten inloggen. We de
 
 ## Wie helpt ons
 - Supabase bewaart de accounts en video's. De server staat in Ierland. Medewerkers buiten Europa kunnen toegang krijgen, bijvoorbeeld om te helpen bij een storing. Daarvoor gelden de modelcontracten van de Europese Commissie.
-- Google verzorgt het inloggen met Google, verstuurt de mail met je code en levert de scanner voor QR-codes.
-- GitHub toont onze website en bewaart de app die je downloadt. Open je de app op Android, dan kijkt ze op onze website of er een nieuwe versie is. We sturen daarbij niets over jou mee, maar GitHub kan je IP-adres bewaren. Wij gebruiken geen cookies.
+- Google verzorgt het inloggen met Google en verstuurt de mail met je code.
+- GitHub levert onze website en deze webapp. GitHub kan daarbij je IP-adres bewaren. Wij gebruiken geen cookies.
 
 ## Hoe lang
 Een video verdwijnt na 14 dagen van de server, of eerder als je ze zelf verwijdert. Een video waarvoor nog een melding of duel loopt, blijft staan tot dat klaar is. Je score, je tekst en de reacties blijven bewaard. Je gegevens blijven staan zolang je een account hebt. Verwijder je je account, dan verdwijnen je naam, profiel, vrienden, reacties, geplaatste video's en bewaarde tijden meteen. In technische logboeken kunnen nog korte tijd sporen staan.

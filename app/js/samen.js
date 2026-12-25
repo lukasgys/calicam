@@ -172,7 +172,7 @@ export const samen = {
   voegToe(wie) {
     const naam = wie.naam ?? wie;
     return doe(async () => {
-      const p = wie.id ? wie : await server.zoek(naam), al = samen.vrienden.find((v) => v.wie.id === p?.id);
+      const p = wie.id ? wie : samen.ik?.naam === naam ? samen.ik : await server.zoek(naam), al = samen.vrienden.find((v) => v.wie.id === p?.id);
       if (!p) samen.fout(tt(`Niemand gevonden met de naam ${naam}.`, `Nobody found with the name ${naam}.`));
       else if (p.id === samen.ik?.id) samen.zegt(tt('Dat ben je zelf.', "That's you."));
       else if (al?.aanvaard) samen.zegt(tt('Jullie zijn al vrienden.', "You're already friends."));

@@ -14,7 +14,6 @@ async function vergeet() { kluis = {}; schrijf('account', null); schrijf('media'
 const mij = () => { if (!kluis.ik) throw new ServerFout(401, UIT); return kluis.ik; };
 export const uuid = () => crypto.randomUUID?.() ?? '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (+c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (+c / 4)))).toString(16));
 export const som = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
-const q = encodeURIComponent;
 
 async function stuur(methode, pad, sleutel, soort, lijf, kop = {}, tijd = 30000) {
   const af = new AbortController(), klok = setTimeout(() => af.abort(), tijd); let r;
@@ -74,7 +73,7 @@ export const server = {
   /** Van jou en je vrienden: per oefening de beste score in Samen. */
   standen: async () => (await rpc('standen')).filter((j) => zoekOefening(j.oefening)).map((j) => ({ wie: j.wie, oefening: zoekOefening(j.oefening), score: +j.score, dag: tijd(j.dag), bericht: j.bericht, vorige: j.vorige ?? null, week: j.week ?? null, vorigeWeek: j.vorige_week ?? null })),
   get nieuwsTot() { return kluis.nieuws ?? 0; }, set nieuwsTot(t) { zet({ nieuws: t }); },
-  async zoek(naam) { const p = (await lijst(`profielen?select=id,naam&naam=eq.${q(naam)}`))[0]; return p ? mens(p) : null; },
+  zoek: async (naam) => (await server.zoekVrienden(naam)).find((p) => p.naam === naam) ?? null,
   /** Hoogstens vijf mensen van wie de naam met stuk begint. */
   zoekVrienden: async (stuk) => (await rpc('zoek_vrienden', { stuk })).map(mens),
   vindbaar: async () => (await rpc('vindbaar')) === true, zetVindbaar: (aan) => rpc('zet_vindbaar', { aan }),
