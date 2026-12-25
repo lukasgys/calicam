@@ -1,6 +1,6 @@
 # Privacy
 
-This is about the test version of CaliCam. Last updated on 24 December 2026.
+This is about the test version of CaliCam. Last updated on 25 December 2026.
 
 ## In short
 - You can train without an account. Your videos and times then stay on your phone.
@@ -13,7 +13,7 @@ CaliCam is made by Lukas Gys, in Belgium. Send questions about your data to cali
 
 ## Without an account
 The app uses your camera to recognise your position and measure your time. This happens on your phone itself. No images are sent to us and no sound is recorded.
-Your videos are in the app itself, in your browser's storage. If you tap Save to Photos on a video, there is also a copy in your gallery. Your times, goals and settings are in the app. You can erase everything at once with Start from zero under Settings, Account, or by removing the app from your Home Screen. If you use the app in your browser, erase this website's data there.
+Your videos are in your phone's gallery, or only in the app if you choose that in Settings. Your times, goals and settings are in the app. You can erase everything at once with Start from zero under Settings, Account, or by uninstalling the app.
 The app also keeps a log with times and body positions, without images. It stays on your phone unless you share it yourself.
 
 ## With an account
@@ -28,6 +28,7 @@ For Feed we store:
 - what you report to us
 - when you agreed to the terms
 - technical data about your visit, such as your IP address and type of device, to protect the server
+If your notifications are on, the app now and then asks our server in the background whether a friend challenged you or someone wants to be friends. No other company is involved in this. You can turn it off in Settings.
 If you log in with Google, Google also passes on your name and a link to your profile photo. These are stored with your account on the server, but the app doesn't use or show them.
 
 ## If you report a problem
@@ -48,8 +49,8 @@ We only use what Google passes on about you to log you in. We don't share it wit
 
 ## Who helps us
 - Supabase stores the accounts and videos. The server is in Ireland. Staff outside Europe may get access, for example to help with an outage. The European Commission's standard contractual clauses apply to this.
-- Google handles Google login and sends the email with your code.
-- GitHub hosts our website and this web app. GitHub may store your IP address when you use them. We don't use cookies.
+- Google handles Google login, sends the email with your code and provides the QR code scanner.
+- GitHub hosts our website and the app you download. When you open the app on Android, it checks our website for a new version. We don't send anything about you, but GitHub may store your IP address. We don't use cookies.
 
 ## How long
 A video is removed from the server after 14 days, or sooner if you delete it yourself. A video with an open report or duel stays until that is finished. Your score, your text and the comments are kept. Your data stays as long as you have an account. If you delete your account, your name, profile, friends, comments, posted videos and stored times are removed right away. Traces may remain in technical logs for a short time.
