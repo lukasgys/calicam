@@ -28,7 +28,7 @@ main.start,body.breed header,body.breed footer{max-width:72rem}h3{font-size:1.25
 .start h1{margin-top:1rem}.groot{font-size:1.2rem;line-height:1.5}.schermen{width:100%;max-width:32rem;margin:2rem auto 0}
 .deel{border-top:1px solid #3d484d;margin-top:3rem;padding-top:2.5rem}.deel h2{margin-top:0}.knop{display:inline-block;background:#eff0ea;color:#1d2224;font-weight:800;font-stretch:78%;font-size:1.25rem;text-decoration:none;padding:.9rem 1.6rem;margin:1rem 0 .4rem}.knop:hover{background:#fff}.knoppen{display:flex;flex-wrap:wrap;gap:0 .8rem}.vier{display:grid;gap:1.5rem;margin-top:1.5rem}.twee{display:grid;gap:2rem}.twee>img{width:min(80%,18rem);margin:auto}
 .vast{list-style:none;padding:0;margin:1.2rem 0 .8rem}.vast li{padding-left:1.7rem;position:relative}.vast li:before{content:"";position:absolute;left:.25rem;top:.42em;width:.42rem;height:.8rem;border:solid #f5c431;border-width:0 3px 3px 0;transform:rotate(42deg)}
-.let{margin-top:1.6rem}.pauze{display:block;margin:.7rem auto 0;background:none;border:0;color:#bac2bf;font:inherit;text-decoration:underline;text-underline-offset:.2em;min-height:48px;padding:0 1rem;cursor:pointer}.pauze:focus-visible{outline:3px solid #f5c431}.toestel{width:min(76%,17.5rem);margin:auto;border:7px solid #454b4e;border-radius:2.2rem;overflow:hidden;background:#000}.toestel video{display:block;width:100%;height:auto}.stap,.stappen{list-style:none;padding:0;counter-reset:s}.stap li,.stappen li{counter-increment:s;margin:0 0 1.4rem}.stap h3:before,.stappen h3:before{content:counter(s) ". "}.stap p,.stappen p{margin:.2rem 0}
+.let{margin-top:1.6rem}.pauze{display:block;margin:.7rem auto 0;background:none;border:0;color:#bac2bf;font:inherit;text-decoration:underline;text-underline-offset:.2em;min-height:48px;padding:0 1rem;cursor:pointer}.pauze:focus-visible{outline:3px solid #f5c431}.toestel{width:min(76%,17.5rem);margin:auto;border:7px solid #454b4e;border-radius:2.2rem;overflow:hidden;background:#000}.toestel canvas{display:block;width:100%;height:auto;aspect-ratio:390/844;background:#39454a}.stap,.stappen{list-style:none;padding:0;counter-reset:s}.stap li,.stappen li{counter-increment:s;margin:0 0 1.4rem}.stap h3:before,.stappen h3:before{content:counter(s) ". "}.stap p,.stappen p{margin:.2rem 0}
 .stappen{display:grid;gap:1.6rem;margin:1.5rem 0}.stappen li{margin:0}.mini{background:#0f1213;border:1px solid #454b4e;padding:1rem;height:11.5rem;display:flex;align-items:center;margin-bottom:.9rem}.kaart{background:#2c3336;border-radius:1rem;padding:1rem;width:100%;max-width:19rem;margin:auto;font-size:.95rem;line-height:1.35;display:grid;gap:.45rem}.kaart span{color:#bac2bf}.kaart i{font-style:normal;display:flex;justify-content:flex-end;gap:1.1rem;font-weight:700}.kaart i:empty{display:none}.kaart em:empty{display:none}.kaart em{font-style:normal;color:#1d2224;background:#f5c431;border-radius:1rem;padding:.15rem .8rem}.kaart u{text-decoration:none;padding:.15rem 0}.kaart .schuif{color:#eff0ea;display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-top:1px solid #454b4e;padding-top:.6rem}.schuif s{flex:none;width:2.7rem;height:1.5rem;border-radius:1rem;background:#f5c431;position:relative}.schuif s:after{content:"";position:absolute;right:.2rem;top:.2rem;width:1.1rem;height:1.1rem;border-radius:50%;background:#1d2224}.uit s{background:#59636a}.uit s:after{right:auto;left:.2rem;background:#eff0ea}
 .maker{display:grid;gap:1.4rem}.maker img{width:9rem;border-radius:50%}
 @media(min-width:600px){.vier,.stappen{grid-template-columns:1fr 1fr}.maker{grid-template-columns:12rem 1fr;gap:2.5rem;align-items:center}.maker img{width:12rem}}
@@ -46,10 +46,10 @@ main.start,body.breed header,body.breed footer{max-width:72rem}h3{font-size:1.25
 <img class="schermen" src="../phones-two.webp" width="1400" height="1546" alt="Two phones with CaliCam: the leaderboard with you and your friends, and the home screen with your time and your goal">
 </section>
 <section class="deel twee film">
-<div><div class="toestel"><video src="../film-en.mp4" poster="../film-en.webp" width="390" height="844" muted loop playsinline controls preload="none" aria-label="Screen recording of CaliCam: after tapping Start, the app recognises the handstand and the timer runs"></video></div><button class="pauze" type="button" data-speel="Play the video" hidden>Pause the video</button></div>
+<div><div class="toestel"><canvas class="demo" width="390" height="844" role="img" aria-label="Drawn example: a figure kicks up into a handstand and the timer starts. They come down and the timer stops."></canvas></div><button class="pauze" type="button" data-speel="Play the animation" hidden>Pause the animation</button></div>
 <div><h2>How it works</h2>
 <ol class="stap"><li><h3>Tap Start</h3><p>Put your phone down a few metres away, with your whole body in the frame.</p></li><li><h3>Kick up</h3><p>The app sees your handstand and starts the timer. A voice counts along, so you don't have to look.</p></li><li><h3>Come down</h3><p>The timer stops by itself. Only your good attempts are kept as videos.</p></li></ol>
-<p class="stof">This is a recording of the real app, with a sample photo in front of the camera.</p></div>
+<p class="stof">This is a drawn example. In the app you see yourself, filmed with your own camera.</p></div>
 </section>
 <section class="deel"><h2>What can the app do?</h2>
 <div class="vier">
@@ -91,12 +91,6 @@ main.start,body.breed header,body.breed footer{max-width:72rem}h3{font-size:1.25
 </section>
 <section class="deel maker"><img src="../lukas.webp" width="480" height="480" loading="lazy" alt="Lukas Gys"><div><h2>Who makes CaliCam?</h2><p>I'm Lukas Gys, a Digital Experience Design student at Thomas More in Mechelen, Belgium. I do calisthenics in my spare time, and that's why I make this app.</p><p>Got a question, or is something not working? Email me at <a href="mailto:calicam12379@gmail.com">calicam12379@gmail.com</a>. My other work is on <a href="https://r1075032.github.io/">my portfolio</a> (in Dutch).</p></div></section>
 </main>
-<footer><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="voorwaarden.html">Terms</a><a href="account-verwijderen.html">Delete account</a><a href="mailto:calicam12379@gmail.com">calicam12379@gmail.com</a></footer>
-<script>
-const v=document.querySelector('video'),k=document.querySelector('.pauze'),pauze=k.textContent;let zelf=matchMedia('(prefers-reduced-motion:reduce)').matches;
-v.controls=false;k.hidden=false;const toon=()=>{k.textContent=v.paused?k.dataset.speel:pauze};v.onplay=v.onpause=toon;toon();
-const speel=()=>v.play().catch(()=>{});k.onclick=()=>{zelf=!v.paused;if(zelf)v.pause();else speel()};
-if(window.IntersectionObserver)new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause();else if(!zelf)speel()},{threshold:.4}).observe(v)
-</script>
+<footer><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="voorwaarden.html">Terms</a><a href="account-verwijderen.html">Delete account</a><a href="mailto:calicam12379@gmail.com">calicam12379@gmail.com</a></footer><script src="../handstand.js" defer></script>
 </body>
 </html>
