@@ -52,7 +52,7 @@ const naarTab = (t) => ({ TRAINEN: () => nav.begin(), VOORUITGANG: () => nav.ga(
 const opnieuwBeginnen = () => { staat.animatie = true; nav.ga(['Kiezen', 'Welkom']); };
 const melden = (o) => nav.naar('Melden', { o }), naarVideo = (p) => nav.naar('Video', { id: p.id });
 async function nodigUit(naam) {
-  const u = await stuurTekst(tt(`Train mee in CaliCam en probeer mijn tijd te kloppen. Mijn naam daar is ${naam}. Je haalt de app op https://r1075032.github.io/calicam/`, `Train with me on CaliCam and try to beat my time. My name there is ${naam}. Get the app at https://r1075032.github.io/calicam/`));
+  const u = await stuurTekst(tt(`Train mee in CaliCam en probeer mijn tijd te kloppen. Mijn naam daar is ${naam}. Je haalt de app op https://lukasgys.github.io/calicam/`, `Train with me on CaliCam and try to beat my time. My name there is ${naam}. Get the app at https://lukasgys.github.io/calicam/`));
   if (u === 'kopie') samen.zegt(tt('De uitnodiging is gekopieerd. Plak ze in een bericht.', 'Invite copied. Paste it into a message.'));
 }
 const gescand = (t) => { nav.terug(); const n = uitCode(t); if (n) samen.voegToe(n); else samen.fout(tt('Dit is geen code van CaliCam.', "This isn't a CaliCam code.")); };
